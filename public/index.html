@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aura — Your Mental Well-being Companion</title>
+  
+  <!-- SEO & Social Meta Tags -->
+  <meta name="description" content="Aura is a calm, supportive, and empathetic mental health awareness assistant here to help you pause, reflect, and find wellness strategies.">
+  <meta name="theme-color" content="#0d0e15">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background decorative glowing elements for premium aesthetics -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+
+  <div class="app-container">
+    
+    <!-- Main Chat Window -->
+    <main class="chat-window">
+      
+      <!-- Top Header -->
+      <header class="chat-header">
+        <div class="header-left">
+          <div class="avatar-container">
+            <div class="avatar">
+              <!-- Inline SVG for Aura's Lotus symbol (representing calmness & mental well-being) -->
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2C12 2 9 7 9 10C9 13 11 15 12 15C13 15 15 13 15 10C15 7 12 2 12 2Z" fill="url(#lotusGrad1)"/>
+                <path d="M12 22C12 22 15 17 15 14C15 11 13 9 12 9C11 9 9 11 9 14C9 17 12 22 12 22Z" fill="url(#lotusGrad2)"/>
+                <path d="M2 12C2 12 7 9 10 9C13 9 15 11 15 12C15 13 13 15 10 15C7 15 2 12 2 12Z" fill="url(#lotusGrad3)"/>
+                <path d="M22 12C22 12 17 15 14 15C11 15 9 13 9 12C9 11 11 9 14 9C17 9 22 12 22 12Z" fill="url(#lotusGrad4)"/>
+                <defs>
+                  <linearGradient id="lotusGrad1" x1="12" y1="2" x2="12" y2="15" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#80f3ec"/>
+                    <stop offset="1" stop-color="#46a39e"/>
+                  </linearGradient>
+                  <linearGradient id="lotusGrad2" x1="12" y1="9" x2="12" y2="22" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#a78bfa"/>
+                    <stop offset="1" stop-color="#7c3aed"/>
+                  </linearGradient>
+                  <linearGradient id="lotusGrad3" x1="2" y1="12" x2="15" y2="12" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#6ee7b7"/>
+                    <stop offset="1" stop-color="#059669"/>
+                  </linearGradient>
+                  <linearGradient id="lotusGrad4" x1="9" y1="12" x2="22" y2="12" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#f472b6"/>
+                    <stop offset="1" stop-color="#db2777"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <span class="status-indicator offline" id="statusIndicator"></span>
+          </div>
+          <div class="brand-details">
+            <h2>Aura</h2>
+            <p id="statusText">Connecting...</p>
+          </div>
+        </div>
+        
+        <div class="header-right">
+          <button class="btn btn-crisis" id="crisisBtn" aria-label="Crisis Helpline Info">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+            </svg>
+            Crisis Support
+          </button>
+        </div>
+      </header>
+
+      <!-- Message History Container -->
+      <section class="chat-history" id="chatHistory" aria-live="polite">
+        
+        <!-- Welcome Screen -->
+        <div class="welcome-screen" id="welcomeScreen">
+          <div class="welcome-badge">Guided Wellness Companion</div>
+          <h1>Find your inner calm.</h1>
+          <p>I'm Aura, an empathetic space to discuss mental health, learn positive coping techniques, or simply express your feelings. How is your day flowing?</p>
+          
+          <div class="starter-suggestions">
+            <h3>Suggested reflection starters:</h3>
+            <div class="suggestions-grid">
+              <button class="suggestion-card" data-prompt="I am feeling extremely overwhelmed and anxious today. Can we talk?">
+                <span class="icon">🧘‍♀️</span>
+                <span class="text">Feeling overwhelmed</span>
+              </button>
+              <button class="suggestion-card" data-prompt="Can you guide me through a quick breathing exercise to calm down?">
+                <span class="icon">💨</span>
+                <span class="text">Quick breathing exercise</span>
+              </button>
+              <button class="suggestion-card" data-prompt="I'm dealing with serious academic/work stress. How do I cope?">
+                <span class="icon">💼</span>
+                <span class="text">Manage work stress</span>
+              </button>
+              <button class="suggestion-card" data-prompt="Let's do a quick mindfulness check-in to clear my head.">
+                <span class="icon">✨</span>
+                <span class="text">Mindfulness check-in</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chat messages will be dynamically added here -->
+
+        <!-- Typing Indicator (hidden initially) -->
+        <div class="message-bubble assistant typing-bubble hidden" id="typingIndicator">
+          <div class="avatar-small">
+            <svg viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+              <path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="bubble">
+            <div class="typing-dots">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Message Input Form -->
+      <footer class="chat-input-bar">
+        <form id="chatForm">
+          <div class="input-wrapper">
+            <input type="text" id="userInput" placeholder="Type a message or reflect here..." autocomplete="off" required>
+            <button type="submit" class="btn btn-send" id="sendBtn" aria-label="Send message">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+            </button>
+          </div>
+        </form>
+        <div class="legal-disclaimer">
+          Aura is an educational mental well-being companion. If you are experiencing a crisis, please seek professional care or open <strong>Crisis Support</strong>.
+        </div>
+      </footer>
+
+    </main>
+
+    <!-- Drawer / Modal for Crisis Resources -->
+    <aside class="crisis-drawer" id="crisisDrawer">
+      <div class="drawer-overlay" id="drawerOverlay"></div>
+      <div class="drawer-content">
+        <header class="drawer-header">
+          <h3>Immediate Crisis Support</h3>
+          <button class="btn-close" id="closeDrawerBtn" aria-label="Close panel">&times;</button>
+        </header>
+        <div class="drawer-body">
+          <p class="intro-alert"><strong>You are not alone.</strong> If you or someone you know is in immediate distress or thinking about self-harm, please reach out to one of the free, confidential services below:</p>
+          
+          <div class="resource-card primary">
+            <h4>Suicide & Crisis Lifeline</h4>
+            <div class="stat-highlight">Call or Text: 988</div>
+            <p>Available 24/7 in the United States & Canada. Free and completely confidential.</p>
+          </div>
+
+          <div class="resource-card">
+            <h4>Crisis Text Line</h4>
+            <div class="stat-highlight">Text HOME to 741741</div>
+            <p>Connect with a crisis counselor 24/7 for free mental health support via text message.</p>
+          </div>
+
+          <div class="resource-card">
+            <h4>International Resources</h4>
+            <p>Outside of North America? Find localized support lines worldwide:</p>
+            <a href="https://findahelpline.com" target="_blank" rel="noopener noreferrer" class="link-btn">Find A Helpline (Global)</a>
+          </div>
+
+          <div class="resource-card emergency">
+            <h4>Emergency Services</h4>
+            <p>If there is an active danger to your life or physical safety, please call <strong>911</strong> or go to your nearest emergency room immediately.</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
