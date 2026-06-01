@@ -4,8 +4,17 @@ import dotenv from 'dotenv';
 // Load environment variables to ensure availability
 dotenv.config();
 
-// Initialize the Google Generative AI client using your Gemini API Key
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
+// Lazily initialize the Google Generative AI client using your Gemini API Key
+let genAI = null;
+function getGenAI() {
+  if (!genAI) {
+    if (!process.env.GEMINI_API_KEY) {
+      throw new Error('GEMINI_API_KEY is not defined in the environment variables. Please check your Vercel/local configuration.');
+    }
+    genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
+  }
+  return genAI;
+}
 
 // The core supportive system instructions as required by your safety guidelines
 const SYSTEM_PROMPT = `You are a calm, supportive, empathetic, and positive mental health awareness assistant.
@@ -29,13 +38,9 @@ Please strictly follow these guidelines:
  * @returns {Promise<string>} The reply text from Gemini.
  */
 export async function getChatbotReply(userMessage) {
-  if (!process.env.GEMINI_API_KEY) {
-    throw new Error('GEMINI_API_KEY is not defined in the environment variables. Please check your .env file.');
-  }
-
   try {
     // Retrieve the gemini-2.5-flash model and pass system instructions
-    const model = genAI.getGenerativeModel({
+    const model = getGenAI().getGenerativeModel({
       model: 'gemini-2.5-flash',
       systemInstruction: SYSTEM_PROMPT,
     });
